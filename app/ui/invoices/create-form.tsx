@@ -133,10 +133,13 @@ export default function Form({ customers }: { customers: CustomerField[] }) {
             ))}
         </div>
         <div id="submit-error" aria-live="polite" aria-atomic="true">
-          {(state.errors?.customerId || state.errors?.amount || state.errors?.status) &&
-            (<p className="mt-2 text-sm text-red-500">
-              Missing Fields. Failed to Create Invoice.
-            </p>)}
+          {state?.errors && Object.keys(state.errors).length > 0 && (
+            <div id="submit-error">
+              <p className="mt-2 text-sm text-red-500" aria-hidden="true">
+                Missing Fields. Failed to Create Invoice.
+              </p>
+            </div>
+          )}
         </div>
       </div>
       <div className="mt-6 flex justify-end gap-4">
@@ -146,7 +149,7 @@ export default function Form({ customers }: { customers: CustomerField[] }) {
         >
           Cancel
         </Link>
-        <Button type="submit" aria-describedby="submit-error">Create Invoice</Button>
+        <Button type="submit">Create Invoice</Button>
       </div>
     </form>
   );
